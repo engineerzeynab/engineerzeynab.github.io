@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zainab Qureshi — Software Engineer & AI Developer</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --surface: rgba(17, 24, 39, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.15) 0px, transparent 50%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(3, 7, 18, 0.75);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero Section */
+    .hero { max-width: 1050px; margin: 4.5rem auto 3rem; padding: 0 1.5rem; text-align: center; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary); padding: 0.4rem 1rem; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 1.2rem; }
+    .gradient-text { background: linear-gradient(to right, #38bdf8, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); max-width: 650px; margin: 0 auto 2rem; font-size: 1.05rem; }
+
+    .cta-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff; padding: 0.8rem 1.6rem; border-radius: 10px;
+      font-weight: 600; text-decoration: none; transition: 0.2s;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56, 189, 248, 0.45); }
+    .btn-secondary {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 0.8rem 1.6rem; border-radius: 10px;
+      font-weight: 600; text-decoration: none; transition: 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); background: rgba(30, 41, 59, 0.8); }
+
+    /* Sections */
+    .section { max-width: 1050px; margin: 4.5rem auto; padding: 0 1.5rem; }
+    .section-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .section-sub { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    /* Bento Grid for Skills & Education */
+    .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .glass-card {
+      background: var(--surface); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.75rem; transition: 0.25s;
+    }
+    .glass-card:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-3px); }
+    .card-label { color: var(--primary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+    .glass-card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .glass-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tag { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.82rem; color: #e5e7eb; }
+
+    /* Projects */
+    .project-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .project-links { display: flex; gap: 1rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .project-links a { color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .project-links a:hover { text-decoration: underline; }
+
+    /* Certifications */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .cert-item {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1.1rem 1.3rem; border-radius: 12px;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .cert-item strong { font-size: 0.95rem; color: var(--text); }
+    .cert-item span { font-size: 0.82rem; color: var(--primary); }
+
+    footer { text-align: center; padding: 3rem 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 4rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">ZQ.dev</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="status-pill"><span class="dot"></span> Open to Software Engineering & AI Internships</div>
+    <h1>Hi, I'm <span class="gradient-text">Zainab Qureshi</span>.<br>Building Smart Web & AI Solutions.</h1>
+    <p>5th Semester BS Software Engineering student at Virtual University of Pakistan & Freelance Developer based in Latifabad, Sindh.</p>
+    <div class="cta-group">
+      <a href="#projects" class="btn-primary">Explore My Projects</a>
+      <a href="https://github.com" target="_blank" class="btn-secondary">GitHub (@engineerzeynab)</a>
+      <a href="https://linkedin.com" target="_blank" class="btn-secondary">LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="section-title">About & Technical Stack</h2>
+    <p class="section-sub">Combining academic software engineering fundamentals with modern web and AI tools.</p>
+    <div class="bento">
+      <div class="glass-card">
+        <div class="card-label">Education</div>
+        <h3>BS Software Engineering</h3>
+        <p><strong>Virtual University of Pakistan (2024 – 2028)</strong><br>Currently in 5th Semester focusing on OOP, Data Structures, Database Systems, and Software Design.</p>
+      </div>
+      <div class="glass-card">
+        <div class="card-label">Experience</div>
+        <h3>Freelance Web & UI Developer</h3>
+        <p><strong>Fiverr & Independent Projects</strong><br>Designing clean, responsive web interfaces and automating workflows for clients.</p>
+      </div>
+      <div class="glass-card">
+        <div class="card-label">Core Technologies</div>
+        <h3>Skills & Tools</h3>
+        <div class="tags">
+          <span class="tag">Python & AI</span>
+          <span class="tag">HTML5 & CSS3</span>
+          <span class="tag">JavaScript (ES6+)</span>
+          <span class="tag">C++ (OOP)</span>
+          <span class="tag">Data Analytics</span>
+          <span class="tag">MySQL / SQLite</span>
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">UI / Graphic Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">Practical software applications built with clean architecture and responsive interfaces.</p>
+    <div class="bento">
+      <div class="glass-card project-card">
+        <div>
+          <div class="card-label">Academic Tool</div>
+          <h3>VU Smart CGPA & Grade Tracker</h3>
+          <p>Interactive GPA calculator designed for Virtual University students with credit-hour weighting, academic standing alerts, and automatic browser storage.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">LocalStorage</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.io" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com" target="_blank">Source Code →</a>
+        </div>
+      </div>
+
+      <div class="glass-card project-card">
+        <div>
+          <div class="card-label">FinTech / Analytics</div>
+          <h3>Smart Expense & Budget Manager</h3>
+          <p>Personal finance dashboard that tracks daily spending across categories, calculates real-time budget analytics, and visualizes expense breakdowns.</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">Chart Analytics</span><span class="tag">CSS Grid</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.io" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com" target="_blank">Source Code →</a>
+        </div>
+      </div>
+
+      <div class="glass-card project-card">
+        <div>
+          <div class="card-label">Healthcare System</div>
+          <h3>MedCare Clinic Appointment Portal</h3>
+          <p>Conflict-free doctor appointment booking portal allowing patients to schedule consultations by medical specialty and manage upcoming visits.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          </div>
+        </div>
+        <div class="project-links">
+          <a href="https://github.io" target="_blank">Live Demo ↗</a>
+          <a href="https://github.com" target="_blank">Source Code →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="section">
+    <h2 class="section-title">Verified Certifications</h2>
+    <p class="section-sub">Continuous learning in Artificial Intelligence, Programming, and Data Analytics.</p>
+    <div class="cert-grid">
+      <div class="cert-item">
+        <strong>Artificial Intelligence Using Python</strong>
+        <span>DigiSkills.pk (Batch 04)</span>
+      </div>
+      <div class="cert-item">
+        <strong>Introduction to Modern AI</strong>
+        <span>Cisco Networking Academy / GSP</span>
+      </div>
+      <div class="cert-item">
+        <strong>Data Analytics & Business Intelligence</strong>
+        <span>DigiSkills.pk (DSTP 3.0)</span>
+      </div>
+      <div class="cert-item">
+        <strong>C++ Essentials 1</strong>
+        <span>Cisco Networking Academy / VU</span>
+      </div>
+      <div class="cert-item">
+        <strong>Freelancing</strong>
+        <span>DigiSkills.pk (Batch 04)</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p><strong>Zainab Qureshi</strong> • Latifabad, Hyderabad, Sindh, Pakistan</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="https://github.com" style="color: #38bdf8; text-decoration: none;">GitHub</a> • 
+      <a href="https://linkedin.com" style="color: #38bdf8; text-decoration: none;">LinkedIn</a>
+    </p>
+  </footer>
+
+</body>
+</html>
